@@ -32,7 +32,7 @@ export function VersionListPage() {
 
   const handleStatusChange = async (versionId: string, status: VersionStatus) => {
     if (!token) return
-    const prevStatus = versions.find((v) => v._id === versionId)?.status ?? 'applied'
+    const prevStatus = versions.find((v) => v._id === versionId)?.status!
     setVersions((prev) =>
       prev.map((v) => (v._id === versionId ? { ...v, status } : v))
     )
@@ -85,7 +85,7 @@ export function VersionListPage() {
                     </button>
                     <div className="shrink-0">
                       <StatusDropdown
-                        value={version.status || 'applied'}
+                        value={version.status || 'No Response'}
                         onChange={(val) => handleStatusChange(version._id, val)}
                       />
                     </div>

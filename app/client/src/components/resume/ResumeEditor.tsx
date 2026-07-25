@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useAuth } from '@/context/AuthContext'
-import { parseResume, sectionsToText, type ResumeSection } from '@/lib/resume-parser'
+import { parseResume, sectionsToText } from '@/lib/resume-parser'
 import { Pencil, Save, X } from 'lucide-react'
 
 const CONTACT_LABELS: Record<string, string> = {

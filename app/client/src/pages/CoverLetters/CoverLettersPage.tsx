@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { TableSkeleton } from '@/components/ui/skeleton'
 import { WritingStyleSelector } from '@/components/resume/WritingStyleSelector'
-import { FileSignature, Trash2, RefreshCw, Copy, Check, Pencil, Save, X } from 'lucide-react'
+import { FileSignature, Trash2, RefreshCw, Copy, Check, Pencil, Save } from 'lucide-react'
 import type { ResumeVersion } from '@/types'
 import type { WritingStyle } from '@/lib/writing-styles'
 

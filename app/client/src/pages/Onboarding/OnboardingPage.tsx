@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Upload, Check, ArrowRight, FileText } from 'lucide-react'
+import { Upload, Check, ArrowRight } from 'lucide-react'
 
 const STEPS = ['Welcome', 'Upload Resume', 'Done']
 

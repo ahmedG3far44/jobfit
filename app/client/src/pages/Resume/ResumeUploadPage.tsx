@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
-import { Upload, FileText, ChevronDown, ChevronUp } from 'lucide-react'
+import { Upload, ChevronDown, ChevronUp } from 'lucide-react'
 
 export function ResumeUploadPage() {
   const { token } = useAuth()

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
-import { Moon, Sun, LogOut, Menu, X } from "lucide-react";
+import { Moon, Sun, LogOut, Menu } from "lucide-react";
 import Logo from "./Logo";
 
 interface NavbarProps {
