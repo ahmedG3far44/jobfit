@@ -7,16 +7,34 @@ cloudinary.config({
   api_secret: env.cloudinary.apiSecret,
 });
 
-export const cloudinaryUpload = (filePath: string) => {
-  return cloudinary.uploader.upload(filePath, {
-    folder: 'resume-fit',
-    resource_type: 'raw',
+export const cloudinaryUpload = (buffer: Buffer) => {
+  return new Promise<any>((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'resume-fit',
+        resource_type: 'raw',
+      },
+      (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      }
+    );
+    uploadStream.end(buffer);
   });
 };
 
-export const cloudinaryUploadImage = (filePath: string) => {
-  return cloudinary.uploader.upload(filePath, {
-    folder: 'resume-fit/avatars',
-    resource_type: 'image',
+export const cloudinaryUploadImage = (buffer: Buffer) => {
+  return new Promise<any>((resolve, reject) => {
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'resume-fit/avatars',
+        resource_type: 'image',
+      },
+      (error, result) => {
+        if (error) reject(error);
+        else resolve(result);
+      }
+    );
+    uploadStream.end(buffer);
   });
 };

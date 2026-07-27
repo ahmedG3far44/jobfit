@@ -37,12 +37,12 @@ export const createResume = async (req: AuthRequest, res: Response, next: NextFu
     let parsedContent = manualContent || '';
 
     if (req.file) {
-      const result = await cloudinaryUpload(req.file.path);
+      const result = await cloudinaryUpload(req.file.buffer);
       originalFileUrl = result.secure_url;
 
       if (!parsedContent) {
         try {
-          parsedContent = await extractTextFromFile(req.file.path, req.file.originalname);
+          parsedContent = await extractTextFromFile(req.file.buffer, req.file.originalname);
         } catch {
           console.warn('Failed to extract text from file, using manual input');
         }

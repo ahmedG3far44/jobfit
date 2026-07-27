@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import fs from 'fs';
 import { User, type IContactLink } from '../models/User';
 import { env } from '../configs/env';
 import { AppError } from '../middlewares/errorHandler';
@@ -100,8 +99,7 @@ export const uploadProfilePicture = async (req: Request & { userId?: string }, r
       return;
     }
 
-    const result = await cloudinaryUploadImage(req.file.path);
-    fs.unlink(req.file.path, () => {});
+    const result = await cloudinaryUploadImage(req.file.buffer);
 
     const user = await User.findByIdAndUpdate(
       req.userId,

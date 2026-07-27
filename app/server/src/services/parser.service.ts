@@ -1,15 +1,12 @@
-import fs from 'fs';
-import path from 'path';
-
-export async function extractTextFromFile(filePath: string, originalName: string): Promise<string> {
-  const ext = path.extname(originalName).toLowerCase();
+export async function extractTextFromFile(buffer: Buffer, originalName: string): Promise<string> {
+  const ext = originalName.toLowerCase().slice(originalName.lastIndexOf('.'));
 
   if (ext === '.pdf') {
-    return extractFromPdf(filePath);
+    return extractFromPdf(buffer);
   }
 
   if (ext === '.docx' || ext === '.doc') {
-    return extractFromDocx(filePath);
+    return extractFromDocx(buffer);
   }
 
   throw new Error(`Unsupported file type: ${ext}`);
@@ -22,17 +19,15 @@ function cleanExtractedText(text: string): string {
     .trim();
 }
 
-async function extractFromPdf(filePath: string): Promise<string> {
+async function extractFromPdf(buffer: Buffer): Promise<string> {
   const { PDFParse } = require('pdf-parse');
-  const buffer = fs.readFileSync(filePath);
   const parser = new PDFParse({ data: buffer });
   const result = await parser.getText({});
   return cleanExtractedText(result.text);
 }
 
-async function extractFromDocx(filePath: string): Promise<string> {
+async function extractFromDocx(buffer: Buffer): Promise<string> {
   const mammoth = require('mammoth');
-  const buffer = fs.readFileSync(filePath);
   const result = await mammoth.extractRawText({ buffer });
   return cleanExtractedText(result.value);
 }
