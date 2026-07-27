@@ -1,4 +1,5 @@
 import { RouterProvider } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { AuthProvider } from '@/context/AuthContext'
 import { ThemeProvider } from '@/context/ThemeContext'
 import { ToastProvider } from '@/context/ToastContext'
@@ -12,6 +13,7 @@ export default function App() {
         <ErrorBoundary>
           <ToastProvider>
             <RouterProvider router={router} />
+            <Analytics />
           </ToastProvider>
         </ErrorBoundary>
       </AuthProvider>
