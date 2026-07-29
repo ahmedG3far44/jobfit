@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { SEO } from '@/components/common/SEO'
 
 export function RegisterPage() {
   const { user, register } = useAuth()
@@ -33,6 +34,7 @@ export function RegisterPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
+      <SEO title="Create an Account" description="Create your JobFit account and start tailoring your resumes with AI. Free to get started." />
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle>Create an account</CardTitle>

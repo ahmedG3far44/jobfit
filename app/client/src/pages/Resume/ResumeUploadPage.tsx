@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Upload, ChevronDown, ChevronUp } from 'lucide-react'
+import { SEO } from '@/components/common/SEO'
 
 export function ResumeUploadPage() {
   const { token } = useAuth()
@@ -62,6 +63,7 @@ export function ResumeUploadPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
+      <SEO title="Upload Resume" description="Upload your resume in PDF or DOCX format and let AI extract and optimize your content." />
       <h1 className="text-3xl font-bold">Upload Resume</h1>
 
       <Card>

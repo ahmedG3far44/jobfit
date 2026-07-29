@@ -1,10 +1,10 @@
 import { NavLink } from 'react-router-dom'
 import { cn } from '@/lib/utils'
-import { X, FileText, GitBranch, FileSignature, Settings } from 'lucide-react'
+import { X, FileText, LayoutDashboard, GitBranch, FileSignature, Settings } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 const links = [
-  { to: '/dashboard', label: 'Dashboard', icon: FileText },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/resumes', label: 'My Resumes', icon: FileText },
   { to: '/versions', label: 'Resume Versions', icon: GitBranch },
   { to: '/cover-letters', label: 'Cover Letters', icon: FileSignature },

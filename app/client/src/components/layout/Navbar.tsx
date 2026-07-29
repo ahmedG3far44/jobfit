@@ -41,16 +41,27 @@ export function Navbar({ onToggleSidebar, variant = 'landing' }: NavbarProps) {
 
         <div className="flex items-center gap-2 sm:gap-4">
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
-            {theme === "light" ? (
-              <Moon className="h-5 w-5" />
-            ) : (
-              <Sun className="h-5 w-5" />
-            )}
+            <div className="relative h-5 w-5">
+              <Sun
+                className={`absolute inset-0 h-5 w-5 transition-all duration-500 ${
+                  theme === "dark"
+                    ? "opacity-0 rotate-90 scale-0"
+                    : "opacity-100 rotate-0 scale-100"
+                }`}
+              />
+              <Moon
+                className={`absolute inset-0 h-5 w-5 transition-all duration-500 ${
+                  theme === "light"
+                    ? "opacity-0 -rotate-90 scale-0"
+                    : "opacity-100 rotate-0 scale-100"
+                }`}
+              />
+            </div>
           </Button>
 
           {user ? (
             <>
-              <Link to="/dashboard" className="hidden sm:inline">
+              <Link to="/dashboard" className="hidden sm:inline-flex">
                 <Button variant="ghost">Dashboard</Button>
               </Link>
               <Button variant="ghost" size="icon" onClick={logout} aria-label="Log out">

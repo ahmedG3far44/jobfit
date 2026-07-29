@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { SEO } from '@/components/common/SEO'
 
 export function LoginPage() {
   const { user, login } = useAuth()
@@ -30,6 +31,7 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
+      <SEO title="Sign In" description="Sign in to your JobFit account to manage your resumes and generate AI-optimized versions." />
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle>Welcome back</CardTitle>

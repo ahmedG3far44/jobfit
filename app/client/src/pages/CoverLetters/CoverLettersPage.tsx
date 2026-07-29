@@ -11,6 +11,7 @@ import { WritingStyleSelector } from '@/components/resume/WritingStyleSelector'
 import { FileSignature, Trash2, RefreshCw, Copy, Check, Pencil, Save } from 'lucide-react'
 import type { ResumeVersion } from '@/types'
 import type { WritingStyle } from '@/lib/writing-styles'
+import { SEO } from '@/components/common/SEO'
 
 export function CoverLettersPage() {
   const { user, token } = useAuth()
@@ -116,6 +117,7 @@ export function CoverLettersPage() {
 
   return (
     <div className="space-y-6">
+      <SEO title="Cover Letters" description="Generate, edit, and manage AI-powered cover letters tailored to your resume versions and job applications." />
       <h1 className="text-3xl font-bold">Cover Letters</h1>
 
       {versions.length === 0 ? (

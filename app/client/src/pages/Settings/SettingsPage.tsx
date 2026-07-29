@@ -11,6 +11,7 @@ import { Separator } from '@/components/ui/separator'
 import { authApi } from '@/lib/api/auth'
 import { Plus, X, Globe, Link as LinkIcon, Save, Camera, Loader2 } from 'lucide-react'
 import type { ContactType, ContactLink } from '@/types'
+import { SEO } from '@/components/common/SEO'
 
 const CONTACT_TYPES: { value: ContactType; label: string }[] = [
   { value: 'linkedin', label: 'LinkedIn' },
@@ -176,6 +177,7 @@ export function SettingsPage() {
 
   return (
     <div className="space-y-6">
+      <SEO title="Settings" description="Manage your profile, contact information, appearance preferences, and account settings." />
       <h1 className="text-3xl font-bold">Settings</h1>
 
       <div className="grid gap-6 lg:grid-cols-2">

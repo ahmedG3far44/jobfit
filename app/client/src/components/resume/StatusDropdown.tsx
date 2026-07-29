@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import { STATUSES, getStatusConfig } from '@/lib/status'
 import type { VersionStatus } from '@/types'
 
@@ -28,16 +29,10 @@ export function StatusDropdown({ value, onChange }: StatusDropdownProps) {
           </option>
         ))}
       </select>
-      <svg
+      <ChevronDown
         className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 h-3 w-3"
         style={{ color: config.color }}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      >
-        <path d="m6 9 6 6 6-6" />
-      </svg>
+      />
     </div>
   )
 }

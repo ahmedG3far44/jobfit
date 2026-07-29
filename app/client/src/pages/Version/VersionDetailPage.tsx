@@ -25,6 +25,7 @@ import {
   GitCompare,
 } from "lucide-react";
 import type { Resume, ResumeVersion } from "@/types";
+import { SEO } from "@/components/common/SEO";
 import type { WritingStyle } from "@/lib/writing-styles";
 
 export function VersionDetailPage() {
@@ -181,6 +182,7 @@ export function VersionDetailPage() {
 
   return (
     <div className="space-y-6">
+      <SEO title={version.name} description={`View tailored resume version for ${version.company}. Compare original vs optimized.`} />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
           <Button
@@ -248,6 +250,7 @@ export function VersionDetailPage() {
               variant="outline"
               size="sm"
               onClick={() => setEditingResume(true)}
+              disabled={regenerating}
             >
               <Pencil className="mr-1 h-4 w-4" />
               Edit Resume
@@ -256,6 +259,7 @@ export function VersionDetailPage() {
               variant="outline"
               size="sm"
               onClick={() => setShowRegenerateInput(!showRegenerateInput)}
+              disabled={regenerating}
             >
               <Sparkles className="mr-1 h-4 w-4" />
               Regenerate with Custom Prompt
@@ -271,13 +275,15 @@ export function VersionDetailPage() {
                   value={regeneratePrompt}
                   onChange={(e) => setRegeneratePrompt(e.target.value)}
                   placeholder="e.g. Emphasize my leadership experience, use more action verbs..."
-                  className="min-h-[80px]"
+                  className={`min-h-[80px] ${regenerating ? 'opacity-60 cursor-not-allowed' : ''}`}
+                  readOnly={regenerating}
                 />
-                <label className="flex items-start gap-3 rounded-md border p-3 cursor-pointer hover:bg-accent transition-colors">
+                <label className={`flex items-start gap-3 rounded-md border p-3 transition-colors ${regenerating ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:bg-accent'}`}>
                   <input
                     type="checkbox"
                     checked={regenerateA4}
                     onChange={(e) => setRegenerateA4(e.target.checked)}
+                    disabled={regenerating}
                     className="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
                   />
                   <div className="space-y-0.5">

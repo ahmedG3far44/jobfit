@@ -9,6 +9,7 @@ import { DetailSkeleton } from '@/components/ui/skeleton'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
 import { ArrowLeft, Trash2 } from 'lucide-react'
 import type { Resume } from '@/types'
+import { SEO } from '@/components/common/SEO'
 
 export function ResumeDetailPage() {
   const { id } = useParams()
@@ -49,6 +50,7 @@ export function ResumeDetailPage() {
 
   return (
     <div className="space-y-6">
+      <SEO title={resume.title} description={`View details of "${resume.title}" resume.`} />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
           <Button variant="ghost" size="icon" onClick={() => navigate('/resumes')} className="shrink-0">

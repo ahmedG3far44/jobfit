@@ -15,6 +15,7 @@ import { ResumeEditor } from '@/components/resume/ResumeEditor'
 import { DetailSkeleton } from '@/components/ui/skeleton'
 import { Sparkles, Check, Pencil, X } from 'lucide-react'
 import type { Resume } from '@/types'
+import { SEO } from '@/components/common/SEO'
 
 type Step = 'form' | 'preview' | 'edit'
 
@@ -118,6 +119,7 @@ export function CreateVersionPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
+      <SEO title="Create Resume Version" description="Paste a job description and let AI tailor your resume to match. Create ATS-optimized versions in seconds." />
       <h1 className="text-3xl font-bold">Create Resume Version</h1>
 
       {step === 'form' && (
@@ -158,11 +160,12 @@ export function CreateVersionPage() {
               {jdError && <p className="text-xs text-destructive">{jdError}</p>}
             </div>
 
-            <label className="flex items-start gap-3 rounded-md border p-3 cursor-pointer hover:bg-accent transition-colors">
+            <label className={`flex items-start gap-3 rounded-md border p-3 transition-colors ${generating ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:bg-accent'}`}>
               <input
                 type="checkbox"
                 checked={a4Optimized}
                 onChange={(e) => setA4Optimized(e.target.checked)}
+                disabled={generating}
                 className="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
               />
               <div className="space-y-0.5">

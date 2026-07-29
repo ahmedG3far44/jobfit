@@ -10,6 +10,7 @@ import { TableSkeleton } from '@/components/ui/skeleton'
 import { StatusDropdown } from '@/components/resume/StatusDropdown'
 import { GitBranch } from 'lucide-react'
 import type { Resume, ResumeVersion, VersionStatus } from '@/types'
+import { SEO } from '@/components/common/SEO'
 
 export function VersionListPage() {
   const navigate = useNavigate()
@@ -58,6 +59,7 @@ export function VersionListPage() {
 
   return (
     <div className="space-y-6">
+      <SEO title="Resume Versions" description="Browse all your tailored resume versions organized by company and job title." />
       <h1 className="text-3xl font-bold">Resume Versions</h1>
 
       {versions.length === 0 ? (

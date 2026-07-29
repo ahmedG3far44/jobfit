@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { TableSkeleton } from '@/components/ui/skeleton'
 import { Plus, FileText, GitBranch } from 'lucide-react'
 import type { Resume } from '@/types'
+import { SEO } from '@/components/common/SEO'
 
 export function ResumeListPage() {
   const { token } = useAuth()
@@ -33,6 +34,7 @@ export function ResumeListPage() {
 
   return (
     <div className="space-y-6">
+      <SEO title="My Resumes" description="Browse, upload, and manage your master resumes in one place." />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold">My Resumes</h1>
         <Link to="/resumes/new">

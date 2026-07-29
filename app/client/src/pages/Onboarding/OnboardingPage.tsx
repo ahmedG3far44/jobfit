@@ -8,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Upload, Check, ArrowRight } from 'lucide-react'
+import { SEO } from '@/components/common/SEO'
 
 const STEPS = ['Welcome', 'Upload Resume', 'Done']
 
@@ -71,6 +72,7 @@ export function OnboardingPage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-background to-muted/50 px-4">
+      <SEO title="Get Started" description="Upload your first resume and start creating AI-tailored versions for job applications." />
       <div className="mb-8 flex items-center gap-2">
         <div className="flex items-center gap-0">
           {STEPS.map((s, i) => (

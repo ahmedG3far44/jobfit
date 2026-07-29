@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { FileText, GitBranch, FileSignature, Plus, Upload } from 'lucide-react'
 import type { Resume, ResumeVersion } from '@/types'
+import { SEO } from '@/components/common/SEO'
 
 export function DashboardPage() {
   const { token } = useAuth()
@@ -36,6 +37,7 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-8">
+      <SEO title="Dashboard" description="Overview of your resumes, versions, and cover letters — all in one place." />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-3xl font-bold">Dashboard</h1>
         <Link to="/resumes/new">
