@@ -1,6 +1,6 @@
 <div align="center">
   <img src="./app/client/src/assets/hero.png" alt="ResumeFit AI" width="120" />
-  <h1>ResumeFit AI</h1>
+  <h1>JobFit AI</h1>
   <p>ATS-friendly, tailored resumes and cover letters in minutes.</p>
 </div>
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-ResumeFit AI helps job seekers create optimized, ATS-friendly resumes and cover letters tailored to specific job descriptions. Upload a master resume, paste a job description, and the AI generates an optimized version — preserving factual information while improving keyword matching, wording, and relevance.
+JobFit AI helps job seekers create optimized, ATS-friendly resumes and cover letters tailored to specific job descriptions. Upload a master resume, paste a job description, and the AI generates an optimized version — preserving factual information while improving keyword matching, wording, and relevance.
 
 ---
 
