@@ -5,10 +5,13 @@ export interface ContactLink {
   value: string
 }
 
+export type UserRole = 'user' | 'admin'
+
 export interface User {
   id: string
   name: string
   email: string
+  role?: UserRole
   phone: string
   profilePicture: string
   contacts: ContactLink[]

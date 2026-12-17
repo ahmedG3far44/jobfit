@@ -12,7 +12,7 @@ const resumeSchema = new Schema<IResume>(
   {
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     title: { type: String, required: true, trim: true },
-    originalFileUrl: { type: String, required: true },
+    originalFileUrl: { type: String, default: '' },
     parsedContent: { type: String, default: '' },
     createdAt: { type: Date, default: Date.now },
   },

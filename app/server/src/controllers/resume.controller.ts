@@ -3,7 +3,7 @@ import { Resume } from '../models/Resume';
 import { ResumeVersion } from '../models/ResumeVersion';
 import { AuthRequest } from '../middlewares/auth';
 import { AppError } from '../middlewares/errorHandler';
-import { cloudinaryUpload } from '../utils/cloudinary';
+import { uploadToR2 } from '../utils/r2';
 import { extractTextFromFile } from '../services/parser.service';
 
 export const getResumes = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
@@ -37,7 +37,11 @@ export const createResume = async (req: AuthRequest, res: Response, next: NextFu
     let parsedContent = manualContent || '';
 
     if (req.file) {
-      const result = await cloudinaryUpload(req.file.buffer);
+      const result = await uploadToR2(req.file.buffer, {
+        folder: 'resumes',
+        filename: req.file.originalname,
+        contentType: req.file.mimetype,
+      });
       originalFileUrl = result.secure_url;
 
       if (!parsedContent) {

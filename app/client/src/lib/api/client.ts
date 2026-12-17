@@ -4,6 +4,39 @@ interface RequestConfig extends RequestInit {
   token?: string
 }
 
+export class ApiError extends Error {
+  status: number
+  fields?: Record<string, string>
+
+  constructor(message: string, status: number, fields?: Record<string, string>) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+    this.fields = fields
+  }
+}
+
+async function parseError(response: Response, fallback: string): Promise<never> {
+  const data = await response.json().catch(() => null) as
+    | { message?: string; error?: string; errors?: Array<{ field?: string; message?: string }> }
+    | null
+
+  const fields: Record<string, string> = {}
+  if (Array.isArray(data?.errors)) {
+    for (const err of data.errors) {
+      if (err?.field && err?.message) fields[err.field] = err.message
+    }
+  }
+
+  const message =
+    (Object.keys(fields).length > 0 ? 'Please fix the highlighted fields.' : null) ||
+    data?.message ||
+    data?.error ||
+    fallback
+
+  throw new ApiError(message, response.status, Object.keys(fields).length > 0 ? fields : undefined)
+}
+
 async function request<T>(endpoint: string, config: RequestConfig = {}): Promise<T> {
   const { token, ...options } = config
 
@@ -22,8 +55,7 @@ async function request<T>(endpoint: string, config: RequestConfig = {}): Promise
   })
 
   if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Request failed' }))
-    throw new Error(error.message || `HTTP ${response.status}`)
+    await parseError(response, `HTTP ${response.status}`)
   }
 
   return response.json()
@@ -57,8 +89,7 @@ export const api = {
       body: JSON.stringify(data),
     }).then(async (res) => {
       if (!res.ok) {
-        const error = await res.json().catch(() => ({ message: 'Export failed' }))
-        throw new Error(error.message)
+        await parseError(res, 'Export failed')
       }
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
@@ -82,8 +113,7 @@ export const api = {
       body: formData,
     }).then(async (res) => {
       if (!res.ok) {
-        const error = await res.json().catch(() => ({ message: 'Upload failed' }))
-        throw new Error(error.message)
+        await parseError(res, 'Upload failed')
       }
       return res.json() as Promise<T>
     })

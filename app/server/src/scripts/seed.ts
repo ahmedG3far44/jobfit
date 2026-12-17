@@ -41,13 +41,28 @@ async function seed() {
   await ResumeVersion.deleteMany({});
   console.log('Cleared existing data');
 
-  const hashedPassword = await bcrypt.hash('password123', 12);
-  const user = await User.create({
-    name: 'Test User',
-    email: 'test@example.com',
-    password: hashedPassword,
+  const [adminPassword, userPassword] = await Promise.all([
+    bcrypt.hash('Admin@123456', 12),
+    bcrypt.hash('User@123456', 12),
+  ]);
+
+  const admin = await User.create({
+    name: 'Demo Admin',
+    email: 'admin@jobfit.demo',
+    password: adminPassword,
+    role: 'admin',
   });
-  console.log('Created test user: test@example.com / password123');
+
+  const user = await User.create({
+    name: 'Demo User',
+    email: 'user@jobfit.demo',
+    password: userPassword,
+    role: 'user',
+  });
+
+  console.log('Created demo users:');
+  console.log('  Admin -> email: admin@jobfit.demo | password: Admin@123456');
+  console.log('  User  -> email: user@jobfit.demo  | password: User@123456');
 
   const resume = await Resume.create({
     userId: user._id,
@@ -55,7 +70,7 @@ async function seed() {
     originalFileUrl: '',
     parsedContent: sampleResume,
   });
-  console.log('Created sample resume:', resume.title);
+  console.log('Created sample resume for demo user:', resume.title);
 
   const version = await ResumeVersion.create({
     resumeId: resume._id,
@@ -63,10 +78,20 @@ async function seed() {
     name: 'Google - Senior Developer',
     company: 'Google',
     jobTitle: 'Senior Software Engineer',
-    jobDescription: 'We are looking for a senior software engineer with experience in React, Node.js, TypeScript, and cloud infrastructure.',
+    jobDescription:
+      'We are looking for a senior software engineer with experience in React, Node.js, TypeScript, and cloud infrastructure.',
     aiContent: sampleResume,
   });
-  console.log('Created sample version:', version.name);
+  console.log('Created sample version for demo user:', version.name);
+
+  // Give admin a resume too so both demo accounts can try features.
+  const adminResume = await Resume.create({
+    userId: admin._id,
+    title: 'Admin Sample Resume',
+    originalFileUrl: '',
+    parsedContent: sampleResume,
+  });
+  console.log('Created sample resume for demo admin:', adminResume.title);
 
   await mongoose.disconnect();
   console.log('Seed complete');

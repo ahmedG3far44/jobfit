@@ -1,4 +1,5 @@
 import { env } from '../configs/env';
+import { AppError } from '../middlewares/errorHandler';
 
 export const fitResume = async (
   resumeContent: string,
@@ -69,11 +70,17 @@ Return the enhanced resume with the same section headers and structure as the or
 };
 
 export async function callOpenRouter(prompt: string): Promise<string> {
+  if (!env.openrouter.apiKey) {
+    throw new AppError('OpenRouter API key is not configured. Set OPENROUTER_API_KEY on the server.', 500);
+  }
+
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${env.openrouter.apiKey}`,
+      'HTTP-Referer': 'http://localhost:5173',
+      'X-Title': 'JobFit AI',
     },
     body: JSON.stringify({
       model: env.openrouter.model,
@@ -81,12 +88,33 @@ export async function callOpenRouter(prompt: string): Promise<string> {
     }),
   });
 
+  const data = (await response.json().catch(() => null)) as any;
+
   if (!response.ok) {
-    throw new Error(`OpenRouter API error: ${response.statusText}`);
+    const providerMessage =
+      data?.error?.message ||
+      data?.message ||
+      (typeof data?.error === 'string' ? data.error : null) ||
+      response.statusText ||
+      'OpenRouter request failed';
+
+    console.error('OpenRouter API error:', {
+      status: response.status,
+      statusText: response.statusText,
+      model: env.openrouter.model,
+      body: data,
+    });
+
+    throw new AppError(`AI request failed (${response.status}): ${providerMessage}`, 502);
   }
 
-  const data = await response.json();
-  return data.choices[0].message.content;
+  const content = data?.choices?.[0]?.message?.content;
+  if (typeof content !== 'string' || !content.trim()) {
+    console.error('OpenRouter API returned unexpected response:', data);
+    throw new AppError('AI provider returned an empty response. Please try again.', 502);
+  }
+
+  return content;
 }
 
 function stripMarkdown(text: string): string {

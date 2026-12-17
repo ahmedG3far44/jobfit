@@ -13,8 +13,10 @@ export function validateRegister(req: Request, _res: Response, next: NextFunctio
     errors.push({ field: 'name', message: 'Name is required' });
   }
 
-  if (!email || typeof email !== 'string' || !email.includes('@')) {
-    errors.push({ field: 'email', message: 'Valid email is required' });
+  if (!email || typeof email !== 'string' || !email.trim()) {
+    errors.push({ field: 'email', message: 'Email is required' });
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.push({ field: 'email', message: 'Enter a valid email address' });
   }
 
   if (!password || typeof password !== 'string' || password.length < 6) {
@@ -33,11 +35,13 @@ export function validateLogin(req: Request, _res: Response, next: NextFunction):
   const errors: ValidationError[] = [];
   const { email, password } = req.body;
 
-  if (!email || typeof email !== 'string') {
+  if (!email || typeof email !== 'string' || !email.trim()) {
     errors.push({ field: 'email', message: 'Email is required' });
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.push({ field: 'email', message: 'Enter a valid email address' });
   }
 
-  if (!password || typeof password !== 'string') {
+  if (!password || typeof password !== 'string' || !password.trim()) {
     errors.push({ field: 'password', message: 'Password is required' });
   }
 

@@ -4,13 +4,14 @@ import jwt from 'jsonwebtoken';
 import { User, type IContactLink } from '../models/User';
 import { env } from '../configs/env';
 import { AppError } from '../middlewares/errorHandler';
-import { cloudinaryUploadImage } from '../utils/cloudinary';
+import { uploadToR2 } from '../utils/r2';
 
 function userResponse(user: any) {
   return {
     id: user._id,
     name: user.name,
     email: user.email,
+    role: user.role || 'user',
     phone: user.phone || '',
     profilePicture: user.profilePicture || '',
     contacts: user.contacts || [],
@@ -99,7 +100,11 @@ export const uploadProfilePicture = async (req: Request & { userId?: string }, r
       return;
     }
 
-    const result = await cloudinaryUploadImage(req.file.buffer);
+    const result = await uploadToR2(req.file.buffer, {
+      folder: 'avatars',
+      filename: req.file.originalname,
+      contentType: req.file.mimetype,
+    });
 
     const user = await User.findByIdAndUpdate(
       req.userId,
